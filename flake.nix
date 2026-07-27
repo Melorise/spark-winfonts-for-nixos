@@ -89,6 +89,8 @@
           pkgs = import nixpkgs {
             inherit system;
             overlays = [ overlay ];
+            config.allowUnfreePredicate =
+              pkg: nixpkgs.lib.getName pkg == "spark-winfonts";
           };
         in
         {
@@ -110,6 +112,8 @@
           pkgs = import nixpkgs {
             inherit system;
             overlays = [ overlay ];
+            config.allowUnfreePredicate =
+              pkg: nixpkgs.lib.getName pkg == "spark-winfonts";
           };
         in
         {
